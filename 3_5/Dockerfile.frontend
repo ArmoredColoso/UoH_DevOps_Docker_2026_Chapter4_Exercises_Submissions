@@ -19,6 +19,9 @@ COPY code/example-frontend .
 # Install all packages
 RUN npm install
 
+# Environment variable connecting to backend
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
 # Build the static files
 RUN npm run build
 

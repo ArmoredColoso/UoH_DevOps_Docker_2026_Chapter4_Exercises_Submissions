@@ -10,6 +10,12 @@ COPY code/example-backend .
 # Build the Project
 RUN go build
 
+# Expose the port 8080
+EXPOSE 8080
+
+# Environmet variable connecting to frontend
+ENV REQUEST_ORIGIN=http://localhost:5001
+
 # Add a user
 RUN useradd -m appuser
 
