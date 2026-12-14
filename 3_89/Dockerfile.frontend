@@ -1,0 +1,17 @@
+# Build stage
+FROM node:16-alpine3.12 AS build-stage
+
+WORKDIR /usr/src/app
+
+COPY /code/example-frontend .
+
+RUN npm install && npm run build
+
+
+
+# Second final stage
+
+FROM nginx:alpine
+
+COPY --from=build-stage /usr/src/app/build /usr/share/nginx/html
+
