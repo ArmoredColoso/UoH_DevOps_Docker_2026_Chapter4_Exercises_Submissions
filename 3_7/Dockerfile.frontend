@@ -1,0 +1,25 @@
+# Starting from node:16-alpine base image
+FROM node:16-alpine
+
+# Expose the port in the container
+EXPOSE 5001
+
+# The working directory
+WORKDIR /usr/src/app
+
+# Copy app src files to the container
+COPY code/example-frontend .
+
+# Environment variable connecting to backend
+ENV REACT_APP_BACKEND_URL=http://localhost:8080
+
+# Install dependencies
+RUN npm install && npm run build && npm install -g serve && adduser -D appuser && chown appuser . && \
+# Clean up unnecessary build,source files and apt caches
+rm -rf src public node_modules
+
+# change the user
+USER appuser
+
+# Serve the project in port 5001
+CMD ["serve", "-s", "-l", "5001", "build"]

@@ -1,0 +1,25 @@
+# Start from golang:alpine base image
+FROM golang:alpine
+
+# Define the working directory
+WORKDIR /usr/src/app
+
+# Copy the app file to the container
+COPY code/example-backend .
+
+# Expose the port 8080
+EXPOSE 8080
+
+# Environmet variable connecting to frontend
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+# Build the Project
+RUN go build && adduser -D appuser && chown appuser . && \
+# Clean up unnecessary build/source files and apt caches
+go clean -cache -modcache
+
+# change the user
+USER appuser
+
+# Run the default command when you use docker run command
+CMD ["./server"]
