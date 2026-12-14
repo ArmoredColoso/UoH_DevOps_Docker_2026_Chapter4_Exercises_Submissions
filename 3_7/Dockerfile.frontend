@@ -15,7 +15,6 @@ ENV REACT_APP_BACKEND_URL=http://localhost:8080
 
 # Install dependencies
 RUN npm install && npm run build && npm install -g serve && adduser -D appuser && chown appuser . && \
-# Clean up unnecessary build,source files and apt caches
 rm -rf src public node_modules
 
 # change the user

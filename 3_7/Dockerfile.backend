@@ -15,7 +15,7 @@ ENV REQUEST_ORIGIN=http://localhost:5001
 
 # Build the Project
 RUN go build && adduser -D appuser && chown appuser . && \
-# Clean up unnecessary build/source files and apt caches
+# Clean up unnecessary caches
 go clean -cache -modcache
 
 # change the user
