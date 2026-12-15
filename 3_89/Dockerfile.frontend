@@ -16,3 +16,5 @@ FROM nginxinc/nginx-unprivileged:alpine
 COPY --from=build-stage /usr/src/app/build /usr/share/nginx/html
 
 USER 101
+
+EXPOSE 8080
