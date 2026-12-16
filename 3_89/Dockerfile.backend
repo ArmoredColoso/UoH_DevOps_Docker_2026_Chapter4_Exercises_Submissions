@@ -1,0 +1,42 @@
+# Start from golang:alpine base image for building
+FROM golang:alpine AS build-stage
+
+# Define the working directory
+WORKDIR /usr/src/app/
+
+# Copy the frontend source code
+COPY ./code/example-backend/ .
+
+# Build the Project
+RUN CGO_ENABLED=0 GOOS=linux go build -o server .
+
+# Add user
+RUN adduser -D -u 1000 appuser
+
+
+
+# Second final stage
+
+# Start from scratch
+FROM scratch
+
+# Define the working directory
+WORKDIR /usr/src/app/
+
+# Copy /etc/passwd from build-stage so scratch recognizes the name appuser
+COPY --from=build-stage /etc/passwd /etc/passwd
+
+# Copy the app file to the container
+COPY --from=build-stage /usr/src/app/server /usr/src/app/
+
+# Expose the port 8080
+EXPOSE 8080
+
+# Environmet variable connecting to frontend
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+# change the user
+USER appuser
+
+# Run the default command when you use docker run command
+CMD ["/usr/src/app/server"]
